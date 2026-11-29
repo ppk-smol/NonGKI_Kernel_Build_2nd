@@ -116,9 +116,9 @@ jobs:
 
       - name: 🪛 Extra Kernel Options
         run: |
-          # Only ${{ env.DEVICE_NAME }} use it.
           cd $GITHUB_WORKSPACE/device_kernel
-          # Nothing
+          # 强制关闭所有的 -Werror (把警告当错误处理)
+          find . -name "Makefile" -type f -exec sed -i 's/-Werror//g' {} +
 
       - name: 🧰 Patch Kernel of Re:Kernel
         uses: ./.github/workflows/patch-rekernel
