@@ -1,0 +1,28 @@
+name: Build OnePlus 8 Axion A16 SukiSU
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Kernel
+        uses: JackA1ltman/NonGKI_Kernel_Build_2nd@main
+        with:
+          DEVICE_NAME: 'OnePlus 8'
+          DEVICE_CODENAME: 'instantnoodle'
+          # 尝试使用 LineageOS 的 A16 内核源码（Axion通常基于此）
+          KERNEL_SOURCE: 'https://github.com/LineageOS/android_kernel_oneplus_sm8250.git'
+          KERNEL_BRANCH: 'lineage-23.0' 
+          DEFCONFIG_NAME: 'vendor/kona-perf_defconfig'
+          
+          # Root 与隐藏配置
+          KSU_TYPE: 'SukiSU'
+          SUSFS_ENABLE: 'true'
+          
+          # 保持默认的编译器设置
+          CLANG_VERSION: 'latest'
